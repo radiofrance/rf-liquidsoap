@@ -9,8 +9,8 @@
     "commitlint": "commitlint --verbose"
   },
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "conventional-changelog-conventionalcommits": "10.4.1",
     "husky": "9.1.7",
     "liquidsoap-prettier": "1.9.3",
