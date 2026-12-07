@@ -1,0 +1,72 @@
+---
+name: Docker image
+on:
+  pull_request:
+    paths:
+      - .dockerignore
+      - .github/workflows/docker-image.yml
+      - Dockerfile
+      - example/liquidsoap/**
+      - scripts/**
+  # Called by the release with its tag: pushes the image once checked
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  # Rebuilds and pushes the image of an existing release, e.g. when its push failed
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and push (e.g. v2.14.0)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check the image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: rf-liquidsoap:test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: ${{ env.IMAGE }}
+      - name: Liquidsoap runs
+        run: docker run --rm "$IMAGE" --version
+      - name: The ffmpeg of the transcoders has libfdk_aac
+        run: docker run --rm --entrypoint ffmpeg "$IMAGE" -hide_banner -encoders | grep -w libfdk_aac
+      - name: The ffmpeg of the SRT callers supports SRT
+        run: docker run --rm --entrypoint /opt/ffmpeg/ffmpeg "$IMAGE" -hide_banner -protocols | grep -x '  srt'
+      - name: The transcoder scripts load, as in production
+        run: |
+          docker run --rm -v "$PWD/example/liquidsoap:/etc/rf-liquidsoap/conf:ro" "$IMAGE" \
+            -c /etc/rf-liquidsoap/conf/myradio.liq /etc/rf-liquidsoap/scripts/transcoder/00-live.liq
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: ${{ inputs.tag }}
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push the checked image to ghcr.io
+        if: ${{ inputs.tag }}
+        env:
+          REPO: ghcr.io/${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+          # latest follows the releases, not the rebuild of an older tag
+          LATEST: ${{ github.event_name == 'push' }}
+        run: |
+          docker tag "$IMAGE" "$REPO:$TAG" && docker push "$REPO:$TAG"
+          if [ "$LATEST" = true ]; then docker tag "$IMAGE" "$REPO:latest" && docker push "$REPO:latest"; fi
