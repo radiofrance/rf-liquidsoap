@@ -13,6 +13,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
@@ -32,3 +35,16 @@ jobs:
             ./dist/rf-liquidsoap-$VERSION.zip \
             ./dist/rf-liquidsoap-$VERSION.zip.md5 \
             ./dist/rf-liquidsoap-$VERSION.zip.sha256
+
+  # A job of this workflow: the tag that release-please pushes with GITHUB_TOKEN starts no other workflow.
+  # Separate from the artifacts that production downloads, so a failed push does not hold them back:
+  # re-run the failed job, or run the "Docker image" workflow with the tag.
+  image:
+    needs: release
+    if: ${{ needs.release.outputs.release_created }}
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/docker-image.yml
+    with:
+      tag: ${{ needs.release.outputs.tag_name }}
