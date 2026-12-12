@@ -155,7 +155,16 @@ set_metric_audio_lufs =
 radio_prod = lufs(window=5., radio_prod)
 
 # Assign a named clock for visibility.
-clock(radio_prod.clock).id := "radio_prod"
+radio_prod_clock = clock(radio_prod.clock)
+radio_prod_clock.id := "radio_prod"
+
+set_metric_clock_ticks =
+  clock_ticks_metric_create(label_values=[radio_name, "clock", "radio_prod"])
+
+thread.run(
+  every=1.,
+  {set_metric_clock_ticks(float_of_int(radio_prod_clock.ticks()))}
+)
 
 thread.run(every=5., {set_metric_audio_lufs(radio_prod.lufs())})
 
