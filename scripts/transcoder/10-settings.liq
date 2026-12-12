@@ -32,6 +32,5 @@ settings.prometheus.server.port.set(prometheus_server_port)
 preferred_live_source = ref(list.nth(input_list, 0).name)
 
 # Queues
-settings.scheduler.non_blocking_queues := 0
 settings.scheduler.generic_queues := 4
 settings.scheduler.fast_queues := 1
