@@ -49,3 +49,12 @@ groups:
     annotations:
       summary: "Liquidsoap clock is stuck"
       description: "Clock {{ $labels.name }} of radio {{ $labels.radio }} has stopped ticking. Dump the thread stacks before restarting: gdb -p <pid> -batch -ex 'thread apply all bt'."
+
+  - alert: liquidsoap_unreachable
+    expr: up{job="liquidsoap"} == 0
+    for: 30s
+    labels:
+      severity: critical
+    annotations:
+      summary: "Liquidsoap does not answer scrapes"
+      description: "{{ $labels.instance }} does not answer. If the process is still running it may be frozen: dump the thread stacks before restarting: gdb -p <pid> -batch -ex 'thread apply all bt'."
