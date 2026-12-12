@@ -296,6 +296,7 @@ scripts.
 
 | Name                                        | Type    | Description                                                   |
 | ------------------------------------------- | ------- | ------------------------------------------------------------- |
+| liquidsoap_clock_ticks                      | gauge   | Number of ticks of the clock (stuck clock if not increasing)  |
 | liquidsoap_hlssegment_sent                  | counter | Number of HLS segment send to segment-forwarder               |
 | liquidsoap_output_lufs_5s                   | gauge   | Audio LUFS Analysis of radio_prod with 5s windows             |
 | liquidsoap_source_is_blank                  | gauge   | Is source blank? (no audio)                                   |

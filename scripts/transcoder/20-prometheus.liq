@@ -95,6 +95,15 @@ audit_lufs_metric_create =
     "liquidsoap_output_lufs_5s"
   )
 
+# "clock_ticks" is the number of streaming cycles run by a clock. It is
+# sampled every 1s: a value that stops increasing means the clock is stuck.
+clock_ticks_metric_create =
+  prometheus.gauge(
+    labels=["radio", "type", "name"],
+    help="Number of ticks of the clock",
+    "liquidsoap_clock_ticks"
+  )
+
 # SRT metrics per source (input queues and buffers)
 # SRT sourceA (network) -> input.srt -> buffered_input ---------> radio_live
 #                                                        ^  ^
