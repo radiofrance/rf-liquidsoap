@@ -1,5 +1,27 @@
 # CHANGELOG.md
 
+## [3.0.0](https://github.com/radiofrance/rf-liquidsoap/compare/v2.13.0...v3.0.0) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* **streamer:** a streamer config defines replaygain_enabled and replaygain_target_lufs.
+* **transcoder:** a radio config of the transcoder defines audio_channels.
+
+### Features
+
+* **streamer:** apply the replaygain tags of the files ([ee2babf](https://github.com/radiofrance/rf-liquidsoap/commit/ee2babf147274a8211eb50ed4bd201100e99cd94))
+* **transcoder:** alert when liquidsoap stops answering scrapes ([2d64def](https://github.com/radiofrance/rf-liquidsoap/commit/2d64def5f94e23db1b8b7bbeb1b5861b431173f3))
+* **transcoder:** export the ticks of the main clock ([a91bf81](https://github.com/radiofrance/rf-liquidsoap/commit/a91bf8124c9aca03c9a1ef8d901712377198c511))
+
+
+### Bug Fixes
+
+* **ci:** parse the breaking change marker in commitlint ([2bada02](https://github.com/radiofrance/rf-liquidsoap/commit/2bada02f76dab6ce0f3c8a34b35f03a64df9bdea))
+* **streamer:** read the playlist as m3u ([28794c1](https://github.com/radiofrance/rf-liquidsoap/commit/28794c11e13bd8c0a6479f6eb75be951049624f3))
+* **transcoder:** restore the default non-blocking queues ([8afe20c](https://github.com/radiofrance/rf-liquidsoap/commit/8afe20cd62878b1d4c3d8166441d722dd7711c6d))
+* **transcoder:** set the default channels from the radio config ([6cfb9d6](https://github.com/radiofrance/rf-liquidsoap/commit/6cfb9d67549894ff2fee0c40b42eaf395d5c507c))
+
 ## [2.13.0](https://github.com/radiofrance/rf-liquidsoap/compare/v2.12.0...v2.13.0) (2026-10-22)
 
 
