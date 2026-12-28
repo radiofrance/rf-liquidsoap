@@ -49,8 +49,8 @@ switch.
 
 The output stream `radio_prod` is encoded multiple times with different encoders
 and with multiple quality profiles. We provide some encoder settings as
-"profiles" in the [common Liquidsoap script](scripts/formats/) (mp3, aac,
-libfdk-aac...).
+"profiles" in the [common Liquidsoap script](scripts/transcoder/profiles/) (mp3,
+aac, libfdk-aac...), see [Encoding profiles](#encoding-profiles).
 
 After the encoding, there are two output methods running in parallel:
 
@@ -285,6 +285,44 @@ HTTP or HLS, via FFmpeg) and reconnects on failure. It needs no `port`:
   url = "http://icecast.radiofrance.fr/fip-hifi.aac?id=rf-liquidsoap"
 }
 ```
+
+### Encoding profiles
+
+Each file of [`scripts/transcoder/profiles/`](scripts/transcoder/profiles/) is a
+profile, named `<container>.<codec>.<channel layout>`. It defines an encoder for
+each of its qualities:
+
+| Profile                      | Qualities                         |
+| ---------------------------- | --------------------------------- |
+| `adts.aac.stereo`            | `lofi`, `midfi`, `hifi`, `insane` |
+| `adts.aac.surround`          | `hifi`, `insane`                  |
+| `adts.libfdk_aac.stereo`     | `lofi`, `midfi`, `hifi`, `insane` |
+| `adts.libfdk_aac.surround`   | `hifi`, `insane`                  |
+| `mp3.libmp3lame.stereo`      | `lofi`, `midfi`                   |
+| `mpegts.aac.stereo`          | `lofi`, `midfi`, `hifi`, `insane` |
+| `mpegts.aac.surround`        | `hifi`, `insane`                  |
+| `mpegts.libfdk_aac.stereo`   | `lofi`, `midfi`, `hifi`, `insane` |
+| `mpegts.libfdk_aac.surround` | `hifi`, `insane`                  |
+
+A radio config picks an encoder for each of its outputs, by the name of the
+profile and of the quality:
+
+```liquidsoap
+# (quality, encoder)
+hls_outputs =
+  fun (profiles) -> [("hifi", profiles.mpegts.libfdk_aac.stereo.hifi)]
+
+# (mount extension, quality, encoder), here myradio-midfi.mp3
+icecast_outputs =
+  fun (profiles) -> [("mp3", "midfi", profiles.mp3.libmp3lame.stereo.midfi)]
+```
+
+An empty list (`fun (_) -> []`) disables the output. All the profiles of a radio
+must have the number of channels of its `audio_channels`. An unknown profile or
+quality is an error at startup, that `liquidsoap -c` finds beforehand.
+
+To add a profile, create its file and include it in
+[`30-profiles.liq`](scripts/transcoder/30-profiles.liq).
 
 ## Monitoring
 

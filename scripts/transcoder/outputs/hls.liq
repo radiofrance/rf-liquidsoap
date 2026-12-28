@@ -1,14 +1,5 @@
 # HLS output
 
-available_hls_formats =
-  if
-    aac_encoder == "libfdk_aac"
-  then
-    formats.hls.libfdk_aac
-  else
-    formats.hls.aac
-  end
-
 ## Prometheus metrics
 
 # "hlsssegment_sent" is an output-only metric counting the number of
@@ -130,9 +121,9 @@ end
 # HLS outputs don't have any restriction with clock
 # so we can leave them in the same clock as radio_prod
 
-def mk_hls_output(selected_formats, s) =
-  def mk_format(name) =
-    ("#{radio_name}_#{name}", list.assoc(name, available_hls_formats))
+def mk_hls_output(outputs, s) =
+  def mk_stream((quality, enc)) =
+    ("#{radio_name}_#{quality}", enc)
   end
 
   file.mkdir(perms=0o755, hls_segments_directory)
@@ -148,7 +139,7 @@ def mk_hls_output(selected_formats, s) =
       segments_overhead=75,
       segment_name=segment_name,
       hls_segments_directory,
-      list.map(mk_format, selected_formats),
+      list.map(mk_stream, outputs),
       s
     )
 
