@@ -2,6 +2,8 @@ radio_name = "myradio"
 
 # Radio settings
 audio_channels = 2
+
+# HTTP API and prometheus metrics: null instead of a port disables them
 harbor_http_port = 7000
 prometheus_server_port = 9001
 liquidsoap_log_level = 3

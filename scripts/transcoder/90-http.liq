@@ -41,21 +41,22 @@ def post_livesource(req, res) =
   end
 end
 
-harbor.http.register(
-  port=harbor_http_port,
-  method="GET",
-  "/readiness",
-  get_readiness
-)
-harbor.http.register(
-  port=harbor_http_port,
-  method="GET",
-  "/livesource",
-  get_livesource
-)
-harbor.http.register(
-  port=harbor_http_port,
-  method="POST",
-  "/livesource",
-  post_livesource
-)
+# Without harbor_http_port, no route is registered: the API is disabled
+if
+  null.defined(harbor_http_port)
+then
+  api_port = null.get(harbor_http_port)
+  harbor.http.register(port=api_port, method="GET", "/readiness", get_readiness)
+  harbor.http.register(
+    port=api_port,
+    method="GET",
+    "/livesource",
+    get_livesource
+  )
+  harbor.http.register(
+    port=api_port,
+    method="POST",
+    "/livesource",
+    post_livesource
+  )
+end

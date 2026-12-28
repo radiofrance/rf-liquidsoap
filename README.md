@@ -324,6 +324,12 @@ quality is an error at startup, that `liquidsoap -c` finds beforehand.
 To add a profile, create its file and include it in
 [`30-profiles.liq`](scripts/transcoder/30-profiles.liq).
 
+### Disabling the HTTP API or the metrics
+
+`harbor_http_port` and `prometheus_server_port` are the ports of the HTTP API and
+of the Prometheus metrics. Set one to `null` to disable it: its port is not
+opened. See [`myradiominimal.liq`](example/liquidsoap/myradiominimal.liq).
+
 ## Monitoring
 
 Multiple endpoints are provided for the supervision of the stack. Most of them

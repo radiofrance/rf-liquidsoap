@@ -23,9 +23,13 @@ settings.frame.audio.samplerate.set(48000)
 settings.frame.audio.channels.set(audio_channels)
 settings.audio.converter.samplerate.libsamplerate.quality.set("fast")
 
-# Prometheus server settings
-settings.prometheus.server.set(true)
-settings.prometheus.server.port.set(prometheus_server_port)
+# Prometheus server settings, disabled when prometheus_server_port is null
+if
+  null.defined(prometheus_server_port)
+then
+  settings.prometheus.server.set(true)
+  settings.prometheus.server.port.set(null.get(prometheus_server_port))
+end
 
 # Here we defined the default preferred live source of the switch "live" as the first input
 # we need to do that here so we can define update_source_metrics callback

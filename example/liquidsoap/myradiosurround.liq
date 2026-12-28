@@ -2,6 +2,8 @@ radio_name = "myradiosurround"
 
 # Radio settings
 audio_channels = 6
+
+# HTTP API and prometheus metrics: null instead of a port disables them
 harbor_http_port = 7010
 prometheus_server_port = 9011
 liquidsoap_log_level = 3
