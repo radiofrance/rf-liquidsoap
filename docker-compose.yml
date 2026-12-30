@@ -338,6 +338,19 @@ services:
       - ./example/liquidsoap/:/conf/:ro
       - ./scripts/transcoder/:/scripts/transcoder/:ro
 
+  liquidsoap-test-transcoder-minimal:
+    command:
+      - -c
+      - /conf/myradiominimal.liq
+      - /scripts/transcoder/00-live.liq
+    container_name: liquidsoap-test-transcoder-minimal
+    image: savonet/liquidsoap:v2.4.7
+    networks:
+      - default
+    volumes:
+      - ./example/liquidsoap/:/conf/:ro
+      - ./scripts/transcoder/:/scripts/transcoder/:ro
+
   liquidsoap-test-streamer-stereo:
     command:
       - -c

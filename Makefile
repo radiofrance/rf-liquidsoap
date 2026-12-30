@@ -42,6 +42,7 @@ test: ## Run test on the liquidsoap configuration
 		liquidsoap-test-transcoder-stereo \
 		liquidsoap-test-streamer-stereo \
 		liquidsoap-test-transcoder-surround \
+		liquidsoap-test-transcoder-minimal \
 		liquidsoap-test-streamer-surround
 
 reload: ## Update containers if needed and restart all liquidsoaps
@@ -50,6 +51,7 @@ reload: ## Update containers if needed and restart all liquidsoaps
 		liquidsoap-test-transcoder-stereo \
 		liquidsoap-test-streamer-stereo \
 		liquidsoap-test-transcoder-surround \
+		liquidsoap-test-transcoder-minimal \
 		liquidsoap-test-streamer-surround
 	@docker compose restart \
 		liquidsoap-myradio \
